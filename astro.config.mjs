@@ -15,6 +15,8 @@ export default defineConfig({
 	integrations: [
 		react(),
 		emdash({
+			// Public address; passkeys are tied to this domain, so changing it means registering a new one.
+			siteUrl: "https://resume-emdash.nexventures.workers.dev",
 			database: d1({ binding: "DB", session: "auto" }),
 			storage: r2({ binding: "MEDIA" }),
 		}),
