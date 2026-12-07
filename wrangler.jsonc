@@ -7,7 +7,8 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "chrispappas-dev",
+			"database_name": "resume-emdash",
+			"database_id": "7d88ece4-fa37-43af-a1b2-6add2602bf62",
 		},
 	],
 	"kv_namespaces": [
