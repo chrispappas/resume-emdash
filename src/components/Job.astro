@@ -1,0 +1,23 @@
+---
+import type { ContentEntry } from "emdash";
+import { PortableText } from "emdash/ui";
+
+interface Props {
+	job: ContentEntry<any>;
+}
+
+const { job } = Astro.props;
+
+const monthYear = (date: string | Date) =>
+	new Date(date)
+		.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const dates = `${monthYear(job.data.started_at)} - ${job.data.ended_at ? monthYear(job.data.ended_at) : "Present"}`;
+---
+
+<div class="job">
+	<h3 {...job.edit.title}>{job.data.title}</h3>
+	{job.data.company && <h4 {...job.edit.company}>{job.data.company}</h4>}
+	<h5>{dates}</h5>
+	<PortableText value={job.data.content} />
+	{job.data.key_tech && <h5 {...job.edit.key_tech}>Key Tech: {job.data.key_tech}</h5>}
+</div>

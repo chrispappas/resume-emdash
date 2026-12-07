@@ -1,0 +1,113 @@
+---
+/**
+ * Types out a heading one keystroke at a time with a human-ish cadence: each
+ * keystroke's delay is jittered, capitals are a touch slower (reaching for
+ * shift), there's a beat between words, and the occasional hesitation.
+ *
+ * The full text is server-rendered so crawlers, screen readers and no-JS
+ * visitors get the real heading; an inline script clears it before first
+ * paint when the animation will run. Honors prefers-reduced-motion.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+export interface Cadence {
+	/** Average milliseconds per keystroke */
+	speed?: number;
+	/** 0–1: how much each keystroke's timing wanders from `speed` */
+	variance?: number;
+	/** Extra milliseconds after a space, between words */
+	wordPause?: number;
+	/** Extra delay multiplier for capital letters and symbols (shift key) */
+	shiftFactor?: number;
+	/** 0–1: chance of a longer "thinking" pause before any keystroke */
+	hesitation?: number;
+	/** Milliseconds the cursor blinks before typing starts */
+	startDelay?: number;
+	/** Cursor blinks after typing finishes before it disappears (0 = hide at once, -1 = blink forever) */
+	blinks?: number;
+}
+
+interface Props extends HTMLAttributes<"h1"> {
+	text: string;
+	cadence?: Cadence;
+	/** Cursor character shown at the insertion point */
+	cursor?: string;
+}
+
+const { text, cadence = {}, cursor = "_", class: className, ...attrs } = Astro.props;
+
+const config: Required<Cadence> = {
+	speed: 120,
+	variance: 0.45,
+	wordPause: 150,
+	shiftFactor: 1.4,
+	hesitation: 0.08,
+	startDelay: 1000,
+	blinks: 5,
+	...cadence,
+};
+---
+
+<h1
+	class:list={["group whitespace-nowrap", className]}
+	aria-label={text}
+	data-typewriter={JSON.stringify(config)}
+	data-state="done"
+	{...attrs}
+>
+	<span data-typed aria-hidden="true">{text}</span><span
+		class="invisible group-data-[state=idle]:visible group-data-[state=idle]:animate-blink group-data-[state=typing]:visible group-data-[state=blinking]:visible group-data-[state=blinking]:animate-blink"
+		data-cursor
+		aria-hidden="true">{cursor}</span>
+</h1>
+<script is:inline>
+	(() => {
+		const h1 = document.currentScript.previousElementSibling;
+		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		h1.querySelector("[data-typed]").textContent = "";
+		h1.dataset.state = "idle";
+	})();
+</script>
+
+<script>
+	import type { Cadence } from "./Typewriter.astro";
+
+	const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+	/** Roughly bell-shaped random number in [-1, 1] (average of three uniforms). */
+	const wobble = () => (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
+
+	function keystrokeDelay(char: string, prev: string | undefined, c: Required<Cadence>) {
+		let delay = c.speed * (1 + c.variance * wobble());
+		if (/[A-Z!@#$%^&*()_+{}|:"<>?~]/.test(char)) delay *= c.shiftFactor;
+		if (prev === " ") delay += c.wordPause * (0.5 + Math.random());
+		if (Math.random() < c.hesitation) delay += c.speed * (2 + Math.random() * 3);
+		return Math.max(delay, c.speed * 0.25);
+	}
+
+	async function type(h1: HTMLElement) {
+		const cadence = JSON.parse(h1.dataset.typewriter!) as Required<Cadence>;
+		const text = h1.getAttribute("aria-label") ?? "";
+		const typed = h1.querySelector<HTMLElement>("[data-typed]")!;
+		const chars = Array.from(text); // keeps emoji/surrogate pairs whole
+
+		await sleep(cadence.startDelay);
+		h1.dataset.state = "typing";
+		for (let i = 0; i < chars.length; i++) {
+			await sleep(keystrokeDelay(chars[i], chars[i - 1], cadence));
+			typed.textContent += chars[i];
+		}
+		if (cadence.blinks === 0) {
+			h1.dataset.state = "done";
+			return;
+		}
+		if (cadence.blinks > 0) {
+			h1.querySelector<HTMLElement>("[data-cursor]")!.style.setProperty("--blinks", String(cadence.blinks));
+		}
+		h1.dataset.state = "blinking";
+	}
+
+	document
+		.querySelectorAll<HTMLElement>("[data-typewriter][data-state=idle]")
+		.forEach((h1) => void type(h1));
+</script>

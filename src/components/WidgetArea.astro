@@ -1,0 +1,24 @@
+---
+/**
+ * Renders a widget area with the theme's `//`-prefixed h2 titles, instead of
+ * EmDash's default <WidgetArea> markup.
+ */
+import { getWidgetAreaWithCacheHint } from "emdash";
+import { PortableText } from "emdash/ui";
+
+interface Props {
+	name: string;
+}
+
+const { data: area, cacheHint } = await getWidgetAreaWithCacheHint(Astro.props.name);
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+{
+	area?.widgets.map((widget) => (
+		<section id={widget.title?.toLowerCase().replaceAll(" ", "-")}>
+			{widget.title && <h2>{widget.title}</h2>}
+			{widget.type === "content" && widget.content && <PortableText value={widget.content} />}
+		</section>
+	))
+}

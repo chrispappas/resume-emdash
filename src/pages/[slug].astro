@@ -1,0 +1,16 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import Page from "../layouts/Page.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.redirect("/404");
+// The about page is the homepage.
+if (slug === "about") return Astro.redirect("/", 301);
+
+const { entry: page, error, cacheHint } = await getEmDashEntry("pages", slug);
+if (error) return new Response("Could not load the page", { status: 500 });
+if (!page) return Astro.redirect("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+<Page page={page} widgetArea="about-sidebar" />

@@ -1,0 +1,30 @@
+---
+import { getEmDashCollection, getEmDashEntry } from "emdash";
+import Job from "../components/Job.astro";
+import Page from "../layouts/Page.astro";
+
+const [pageResult, jobsResult] = await Promise.all([
+	getEmDashEntry("pages", "resume"),
+	getEmDashCollection("jobs", { orderBy: { started_at: "desc" } }),
+]);
+if (pageResult.error || jobsResult.error) {
+	return new Response("Could not load the resume", { status: 500 });
+}
+const page = pageResult.entry;
+if (!page) return Astro.redirect("/404");
+if (Astro.cache?.enabled) {
+	Astro.cache.set(pageResult.cacheHint);
+	Astro.cache.set(jobsResult.cacheHint);
+}
+---
+
+<Page page={page} widgetArea="resume-sidebar">
+	{
+		jobsResult.entries.length > 0 && (
+			<>
+				<h2 id="work-experience">Work Experience</h2>
+				{jobsResult.entries.map((job) => <Job job={job} />)}
+			</>
+		)
+	}
+</Page>

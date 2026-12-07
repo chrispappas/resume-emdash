@@ -1,0 +1,54 @@
+---
+/**
+ * Two-column page: CMS page content on the left, photo + widget area sidebar
+ * on the right. Extra main-column content can be passed via the default slot.
+ */
+import { getSeoMeta, type ContentEntry } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "./Base.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Typewriter, { type Cadence } from "../components/Typewriter.astro";
+
+interface Props {
+	page: ContentEntry<any>;
+	/** Widget area rendered in the sidebar */
+	widgetArea: string;
+	/** Type out the heading with a blinking cursor (homepage flourish); pass a Cadence to tune it */
+	typewriter?: boolean | Cadence;
+}
+
+const { page, widgetArea, typewriter = false } = Astro.props;
+
+const seo = getSeoMeta(page, {
+	siteUrl: Astro.url.origin,
+	path: Astro.url.pathname.replace(/\/$/, "") || "/",
+});
+---
+
+<Base
+	title={seo.title ?? page.data.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	content={{ collection: "pages", id: page.data.id, slug: page.id }}
+>
+	<main id="main" class="cp-prose">
+		{
+			typewriter ? (
+				<Typewriter
+					text={page.data.heading || page.data.title}
+					cadence={typewriter === true ? undefined : typewriter}
+					{...page.edit.heading}
+				/>
+			) : (
+				<h1 {...page.edit.heading}>{page.data.heading || page.data.title}</h1>
+			)
+		}
+		{page.data.subheading && <h2 {...page.edit.subheading}>{page.data.subheading}</h2>}
+		<PortableText value={page.data.content} />
+		<slot />
+	</main>
+
+	<Sidebar page={page} widgetArea={widgetArea} />
+</Base>

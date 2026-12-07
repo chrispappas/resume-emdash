@@ -1,0 +1,69 @@
+---
+import { Image } from "emdash/ui";
+import type { ContentEntry } from "emdash";
+import DealWithItShades from "./DealWithItShades.astro";
+import WidgetArea from "./WidgetArea.astro";
+
+interface Props {
+	page: ContentEntry<{ photo?: { id: string; src?: string; alt?: string }; photo_caption?: string }>;
+	widgetArea: string;
+}
+
+const { page, widgetArea } = Astro.props;
+---
+
+<aside id="sidebar" class="cp-prose [&_ul]:list-none [&_ul]:pl-0">
+	{
+		page.data.photo && (
+			<figure class="mx-auto my-8" {...page.edit.photo}>
+				<div class="group/photo relative w-fit max-w-full cursor-pointer overflow-hidden" data-photo-egg>
+					<Image
+						image={page.data.photo}
+						width={320}
+						placeholder={false}
+						height={320}
+						class="max-w-full bg-linear-to-t from-[#f0f0f0] to-[#cccccc] [clip-path:polygon(15%_0%,100%_0%,85%_100%,0%_100%)] dark:from-[#444] dark:to-[#222] dark:[&.neo]:bg-[url(/matrix-bg.webp)] dark:[&.neo]:bg-[#444] dark:[&.neo]:bg-center dark:[&.neo]:bg-no-repeat print:bg-none print:[clip-path:none]"
+					/>
+					{/* Positioned over the eyes in the current photo; adjust if the photo changes. */}
+					<DealWithItShades class="pointer-events-none absolute top-[41.9%] left-[22%] w-[50%] -translate-y-[800%] -rotate-3 transition-transform duration-1500 ease-[cubic-bezier(0.25,0.8,0.4,1)] dark:group-data-[deal-with-it]/photo:translate-y-0 motion-reduce:transition-none print:hidden" />
+				</div>
+				{page.data.photo_caption && (
+					<figcaption class="mt-1.5 font-mono" {...page.edit.photo_caption}>
+						{page.data.photo_caption}
+					</figcaption>
+				)}
+			</figure>
+		)
+	}
+
+	<WidgetArea name={widgetArea} />
+</aside>
+
+<script>
+	// Easter eggs, dark mode only: click the photo to enter the matrix, then click
+	// again within QUICK_CLICK_MS to deal with it. Any other click goes back to the
+	// plain gradient (and takes the shades off).
+	const QUICK_CLICK_MS = 1000;
+
+	const photo = document.querySelector<HTMLElement>("[data-photo-egg]");
+	const img = photo?.querySelector("img");
+	let shadesArmedUntil = -Infinity;
+
+	photo?.addEventListener("click", () => {
+		const now = performance.now();
+		const inMatrix = img?.classList.contains("neo");
+		const dark = document.documentElement.dataset.theme === "dark";
+
+		if (!inMatrix) {
+			img?.classList.add("neo");
+			shadesArmedUntil = now + QUICK_CLICK_MS;
+		} else if (dark && now < shadesArmedUntil) {
+			photo.setAttribute("data-deal-with-it", "");
+			shadesArmedUntil = -Infinity;
+		} else {
+			img?.classList.remove("neo");
+			photo.removeAttribute("data-deal-with-it");
+			shadesArmedUntil = -Infinity;
+		}
+	});
+</script>

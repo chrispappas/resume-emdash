@@ -1,0 +1,15 @@
+---
+import { getEmDashEntry } from "emdash";
+import Page from "../layouts/Page.astro";
+
+const { entry: page, error, cacheHint } = await getEmDashEntry("pages", "about");
+if (error) return new Response("Could not load the page", { status: 500 });
+if (!page) return Astro.redirect("/_emdash/admin");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+<Page
+	page={page}
+	widgetArea="about-sidebar"
+	typewriter={{ speed: 120, variance: 0.45, wordPause: 150, hesitation: 0.08 }}
+/>

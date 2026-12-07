@@ -1,0 +1,30 @@
+---
+/**
+ * "Go Dark" / "Go Light" toggle. The initial theme is applied by the inline
+ * script in Base.astro's <head> to avoid a flash of the wrong theme.
+ */
+---
+
+<label id="theme-switch" class="cursor-pointer print:hidden">
+	<span class="inline-block dark:hidden">
+		Go Dark<span class="ml-[0.33em] rounded-full bg-[navy]" aria-hidden="true">🌙</span>
+	</span>
+	<span class="hidden dark:inline-block">
+		Go Light<span class="ml-[0.33em]" aria-hidden="true">☀️</span>
+	</span>
+	<input type="checkbox" class="sr-only" />
+</label>
+
+<script>
+	const input = document.querySelector<HTMLInputElement>("#theme-switch input");
+	if (input) {
+		input.checked = document.documentElement.dataset.theme === "dark";
+		input.addEventListener("change", () => {
+			const theme = input.checked ? "dark" : "light";
+			try {
+				localStorage.setItem("theme", theme);
+			} catch {}
+			document.documentElement.dataset.theme = theme;
+		});
+	}
+</script>

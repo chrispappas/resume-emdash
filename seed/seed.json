@@ -1,0 +1,3085 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Chris Pappas",
+		"description": "Personal site and resume for a full-stack software developer",
+		"author": "Chris Pappas"
+	},
+	"settings": {
+		"title": "Chris Pappas",
+		"tagline": "Full-Stack Software Developer"
+	},
+	"collections": [
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"supports": [
+				"drafts",
+				"revisions",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "heading",
+					"label": "Heading",
+					"type": "string"
+				},
+				{
+					"slug": "subheading",
+					"label": "Subheading",
+					"type": "string"
+				},
+				{
+					"slug": "photo",
+					"label": "Sidebar photo",
+					"type": "image"
+				},
+				{
+					"slug": "photo_caption",
+					"label": "Photo caption",
+					"type": "string"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		},
+		{
+			"slug": "jobs",
+			"label": "Jobs",
+			"labelSingular": "Job",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Role",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "company",
+					"label": "Company and location",
+					"type": "string"
+				},
+				{
+					"slug": "started_at",
+					"label": "Started",
+					"type": "datetime",
+					"required": true
+				},
+				{
+					"slug": "ended_at",
+					"label": "Ended (leave empty if current)",
+					"type": "datetime"
+				},
+				{
+					"slug": "content",
+					"label": "Highlights",
+					"type": "portableText"
+				},
+				{
+					"slug": "key_tech",
+					"label": "Key tech",
+					"type": "string"
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary navigation",
+			"items": [
+				{
+					"type": "custom",
+					"label": "My Resume",
+					"url": "/resume"
+				}
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "about-sidebar",
+			"label": "About sidebar",
+			"description": "Sidebar on the About page",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "Links",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k1i",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1j",
+									"href": "mailto:you@example.com"
+								}
+							],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1k",
+									"text": "you@example.com",
+									"marks": [
+										"k1j"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1l",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1m",
+									"href": "/resume"
+								}
+							],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1n",
+									"text": "chrispappas.dev/resume",
+									"marks": [
+										"k1m"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1o",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1p",
+									"href": "https://linkedin.com/in/chris-pappas"
+								}
+							],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1q",
+									"text": "linkedin.com/in/chris-pappas",
+									"marks": [
+										"k1p"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1r",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1s",
+									"href": "https://github.com/chrispappas"
+								}
+							],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1t",
+									"text": "github.com/chrispappas",
+									"marks": [
+										"k1s"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "content",
+					"title": "About this site",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k1u",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1w",
+									"href": "https://github.com/emdash-cms/emdash"
+								},
+								{
+									"_type": "link",
+									"_key": "k1z",
+									"href": "https://astro.build"
+								},
+								{
+									"_type": "link",
+									"_key": "k22",
+									"href": "https://workers.cloudflare.com/"
+								},
+								{
+									"_type": "link",
+									"_key": "k25",
+									"href": "https://github.com/chrispappas/resume-emdash"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1v",
+									"text": "This site is built using ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k1x",
+									"text": "EmDash",
+									"marks": [
+										"k1w"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1y",
+									"text": ", a TypeScript CMS built on ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k20",
+									"text": "Astro",
+									"marks": [
+										"k1z"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k21",
+									"text": ". It runs on ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k23",
+									"text": "Cloudflare Workers",
+									"marks": [
+										"k22"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k24",
+									"text": " with D1 and R2. Check out the public ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k26",
+									"text": "Github Repo",
+									"marks": [
+										"k25"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k27",
+									"text": "!",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "resume-sidebar",
+			"label": "Resume sidebar",
+			"description": "Sidebar on the Resume page",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "Contact Info",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k28",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k29",
+									"text": "Winnipeg, Canada",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k2a",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2b",
+									"href": "mailto:you@example.com"
+								}
+							],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2c",
+									"text": "you@example.com",
+									"marks": [
+										"k2b"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k2d",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2e",
+									"href": "https://linkedin.com/in/chris-pappas"
+								}
+							],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2f",
+									"text": "linkedin.com/in/chris-pappas",
+									"marks": [
+										"k2e"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k2g",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2h",
+									"href": "https://github.com/chrispappas"
+								}
+							],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2i",
+									"text": "github.com/chrispappas",
+									"marks": [
+										"k2h"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k2j",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2k",
+									"href": "https://chrispappas.dev"
+								}
+							],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2l",
+									"text": "chrispappas.dev",
+									"marks": [
+										"k2k"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k2m",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k2n",
+									"href": "/Chris_Pappas_Resume.pdf"
+								}
+							],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2o",
+									"text": "PDF Format Resume",
+									"marks": [
+										"k2n"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "content",
+					"title": "About Me",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k2p",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2q",
+									"text": "I am a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k2r",
+									"text": "full-stack dev",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2s",
+									"text": " with experience across a wide range of technologies and industries, and a passion for ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k2t",
+									"text": "learning new things",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2u",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k2v",
+									"text": "making new connections",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2w",
+									"text": ". I have worked in organizations from 10 to 10,000, on teams of 3 to 13+, and one attribute I’m often credited with and proud of, is being a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k2x",
+									"text": "great team player",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k2y",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k2z",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k30",
+									"text": "I am an experienced people leader, but my real love is ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k31",
+									"text": "writing code",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k32",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k33",
+									"text": "seeing it work",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k34",
+									"text": ". I believe in ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k35",
+									"text": "unit and automated testing",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k36",
+									"text": ", but I’m not a TDD zealot. My ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k37",
+									"text": "Git history",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k38",
+									"text": " is clean and well-commented, and I appreciate a really well-crafted ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k39",
+									"text": "Pull Request",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3a",
+									"text": " or ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3b",
+									"text": "Issue Description",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3c",
+									"text": " as much as a detailed ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3d",
+									"text": "Readme file",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3e",
+									"text": ". Updating ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3f",
+									"text": "documentation",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3g",
+									"text": " is something I have incorporated into my development cycle, and I have thanked myself many times for ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3h",
+									"text": "just writing it down",
+									"marks": [
+										"strong",
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3i",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3j",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3k",
+									"text": "I love ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3l",
+									"text": "solving new problems",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3m",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3n",
+									"text": "fixing what’s broken",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3o",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3p",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3q",
+									"text": "What should I do ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k3r",
+									"text": "next?",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "content",
+					"title": "Top Skills",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k3s",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3t",
+									"text": "Golang, PHP, Node, Laravel, Hugo",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3u",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3v",
+									"text": "React, Vue, Typescript, GraphQL",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3w",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3x",
+									"text": "SQL, Elasticsearch, DynamoDB",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3y",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3z",
+									"text": "Git, DevOps, Kubernetes, Linux",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k40",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k41",
+									"text": "Nginx, Apache, Varnish",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k42",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k43",
+									"text": "DNS, Cloudflare, Hosting",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "content",
+					"title": "Education",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k44",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k45",
+									"text": "University of Manitoba",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k46",
+							"style": "h4",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k47",
+									"text": "B.Sc. (Computer Science)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k48",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k49",
+									"text": "Apr 2009",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k4a",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4b",
+									"text": "Elasticsearch",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k4c",
+							"style": "h4",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4d",
+									"text": "Engineer I & II",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k4e",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4f",
+									"text": "2019",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Footer",
+			"widgets": [
+				{
+					"type": "content",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k4g",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4i",
+									"href": "https://github.com/emdash-cms/emdash"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4h",
+									"text": "This site is created using ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4j",
+									"text": "EmDash",
+									"marks": [
+										"k4i"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k4k",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4m",
+									"href": "https://workers.cloudflare.com/"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4l",
+									"text": "Hosted on ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4n",
+									"text": "Cloudflare Workers",
+									"marks": [
+										"k4m"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k4o",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k4q",
+									"href": "https://github.com/chrispappas/resume-emdash"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4p",
+									"text": "Deployed from ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4r",
+									"text": "Github",
+									"marks": [
+										"k4q"
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "page-about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "Chris Pappas: Full-Stack Software Developer",
+					"heading": "Chris Pappas",
+					"subheading": "Full-Stack Software Developer",
+					"photo": {
+						"$media": {
+							"url": "https://chrispappas.dev/img/chris-pappas-nobg_hu6f4c981a6555f5abadfd46692a68a203_164484_320x320_fit_box_3.png",
+							"alt": "Picture of Chris Pappas",
+							"filename": "chris-pappas.png"
+						}
+					},
+					"photo_caption": "This guy",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k4s",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4t",
+									"text": "I call myself a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4u",
+									"text": "“full-stack software developer”",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4v",
+									"text": " for a good reason! I am skilled at many aspects of ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4w",
+									"text": "web and software development",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4x",
+									"text": ", with a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k4y",
+									"text": "decade+ of experience",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k4z",
+									"text": " in orgs both small and huge. My career has taken me to ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k50",
+									"text": "incredible places",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k51",
+									"text": ", and I have been fortunate to make so many ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k52",
+									"text": "lasting connections",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k53",
+									"text": " and friendships along the way.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k54",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k55",
+									"text": "I love working with ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k56",
+									"text": "CSS",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k57",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k58",
+									"text": "JS/Typescript",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k59",
+									"text": " to produce high-quality interfaces and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5a",
+									"text": "UX",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5b",
+									"text": ", using ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5c",
+									"text": "VueJS",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5d",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5e",
+									"text": "React",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5f",
+									"text": " to bring my work to life. I employ back-end languages like ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5g",
+									"text": "Golang",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5h",
+									"text": ", ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5i",
+									"text": "PHP",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5j",
+									"text": ", and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5k",
+									"text": "NodeJS",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5l",
+									"text": ", and frameworks like ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5m",
+									"text": "Laravel",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5n",
+									"text": " to build, iterate, and serve traffic quickly. I use ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5o",
+									"text": "Elasticsearch",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5p",
+									"text": " for full-text indexing and search, ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5q",
+									"text": "MySQL",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5r",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5s",
+									"text": "MS SQL Server",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5t",
+									"text": ", ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5u",
+									"text": "AWS DynamoDB",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5v",
+									"text": ", and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5w",
+									"text": "Google BigQuery",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5x",
+									"text": " databases, and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k5y",
+									"text": "Redis",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k5z",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k60",
+									"text": "Memcache",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k61",
+									"text": " for caching.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k62",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k63",
+									"text": "For hosting and serving my content, I deploy Serverless apps to ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k64",
+									"text": "AWS Lambda",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k65",
+									"text": ", static sites generated using ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k66",
+									"text": "Hugo",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k67",
+									"text": " to ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k68",
+									"text": "CloudFlare Pages",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k69",
+									"text": ", and run ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6a",
+									"text": "Linux",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6b",
+									"text": " servers on ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6c",
+									"text": "Linode",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6d",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6e",
+									"text": "Digital Ocean",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6f",
+									"text": ". I have also deployed and maintained applications running on ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6g",
+									"text": "Kubernetes",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6h",
+									"text": ", from CI systems like ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6i",
+									"text": "Jenkins",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6j",
+									"text": ", ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6k",
+									"text": "Gitlab CI",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6l",
+									"text": ", ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6m",
+									"text": "Github Actions",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6n",
+									"text": ", and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6o",
+									"text": "Buildkite",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6p",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k6q",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6r",
+									"text": "I even love the challenge of working with the dark magic of complex ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6s",
+									"text": "Regular Expressions",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6t",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k6u",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6v",
+									"text": "I appreciate ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6w",
+									"text": "well-formatted",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6x",
+									"text": " and nicely documented ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k6y",
+									"text": "Git repos",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k6z",
+									"text": ", messages, pull requests, and issue descriptions. I love using code formatting tools that produce ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k70",
+									"text": "well-formatted",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k71",
+									"text": ", ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k72",
+									"text": "consistent",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k73",
+									"text": ", and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k74",
+									"text": "easy to read",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k75",
+									"text": " sources. I value ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k76",
+									"text": "automated testing",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k77",
+									"text": " and the confidence and quality that results from using it well.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k78",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k7c",
+									"href": "mailto:you@example.com"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k79",
+									"text": "Writing this down has reminded me of ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7a",
+									"text": "just how many",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7b",
+									"text": " things I’ve learned, and cool projects I’ve implemented and worked on throughout my career. ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7d",
+									"text": "What should I add next?",
+									"marks": [
+										"k7c",
+										"strong"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7e",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7f",
+									"text": "My Experience",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7g",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k7h",
+									"href": "/resume"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7i",
+									"text": "Check out my full professional resume!",
+									"marks": [
+										"k7h"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7j",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7k",
+									"text": "Team Lead/Staff Developer at Glacier FarmMedia and AgDealer.com",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7l",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k7p",
+									"href": "https://agdealer.com"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7m",
+									"text": "I recently boomeranged back to GFM to pick up where I left off, as the ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7n",
+									"text": "Tech Lead/Staff Engineer",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7o",
+									"text": " for ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7q",
+									"text": "AgDealer.com",
+									"marks": [
+										"strong",
+										"k7p"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7r",
+									"text": ", a leading Ag Equipment buy-and-sell publication and website. This is truly a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7s",
+									"text": "“full-stack”",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7t",
+									"text": " job, where I lead the dev team building everything including the ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7u",
+									"text": "Elasticsearch",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7v",
+									"text": " ingest pipeline, image thumbnail and watermarking ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7w",
+									"text": "AWS Lambda",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7x",
+									"text": " utility, ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k7y",
+									"text": "RDS MS SQL Server",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k7z",
+									"text": " databases, ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k80",
+									"text": "PHP Laravel",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k81",
+									"text": " app and job queue runners, ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k82",
+									"text": "VueJS",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k83",
+									"text": " frontend, and multiple admin applications and APIs. I even did a little bit of ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k84",
+									"text": "Coldfusion",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k85",
+									"text": " stuff for that “old-school” cred.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k86",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k87",
+									"text": "Key Tech",
+									"marks": [
+										"em",
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k88",
+									"text": ": PHP, Laravel, VueJS, Elasticsearch, MS SQL Server, AWS Lambda, NodeJS",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k89",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8a",
+									"text": "Senior Production Engineer at Shopify",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8b",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k8d",
+									"href": "https://www.shopify.com"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8c",
+									"text": "In my most recent position at ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8e",
+									"text": "Shopify",
+									"marks": [
+										"strong",
+										"k8d"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8f",
+									"text": ", I worked in ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8g",
+									"text": "Production Engineering",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8h",
+									"text": " on the ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8i",
+									"text": "Observability UX",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8j",
+									"text": " team, as a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8k",
+									"text": "Senior Production Engineer",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8l",
+									"text": ", implementing an O11y platform using ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8m",
+									"text": "Grafana",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8n",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8o",
+									"text": "Prometheus",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8p",
+									"text": ". My team and I developed custom ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8q",
+									"text": "Grafana plugins",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8r",
+									"text": " and I maintained our customized internal fork of Grafana, keeping it up to date with the upstream repo and implementing important features for our users. This system was used by ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8s",
+									"text": "thousands of developers",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8t",
+									"text": " and SREs daily to ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8u",
+									"text": "monitor production infrastructure",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8v",
+									"text": ", systems and apps across ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k8w",
+									"text": "all of Shopify",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k8x",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8y",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8z",
+									"text": "Grafana plugin and system development uses ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k90",
+									"text": "Golang",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k91",
+									"text": ", ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k92",
+									"text": "React",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k93",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k94",
+									"text": "Typescript",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k95",
+									"text": ". I also contributed to a backend ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k96",
+									"text": "GraphQL API",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k97",
+									"text": ", background job runner, and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k98",
+									"text": "Kafka",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k99",
+									"text": " consumer, built with ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9a",
+									"text": "Golang",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9b",
+									"text": " and using ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9c",
+									"text": "MySQL",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9d",
+									"text": ", ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9e",
+									"text": "BigQuery",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9f",
+									"text": ", and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9g",
+									"text": "Google PubSub",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9h",
+									"text": ". All deployed to ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9i",
+									"text": "Kubernetes",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9j",
+									"text": " on ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9k",
+									"text": "Google Cloud Platform",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9l",
+									"text": " using CI/CD with ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9m",
+									"text": "Buildkite",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9n",
+									"text": ", ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9o",
+									"text": "Docker",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9p",
+									"text": ", and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9q",
+									"text": "Git",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9r",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k9s",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9t",
+									"text": "Key Tech",
+									"marks": [
+										"em",
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9u",
+									"text": ": Golang, React, Typescript, GraphQL, MySQL, BigQuery, Grafana, Prometheus, Kafka",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k9v",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k9x",
+									"href": "/resume"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9w",
+									"text": "I have also worked in many other roles and done a lot of interesting stuff, all ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k9y",
+									"text": "detailed in my resume",
+									"marks": [
+										"k9x"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9z",
+									"text": ".",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "page-resume",
+				"slug": "resume",
+				"status": "published",
+				"data": {
+					"title": "Chris Pappas: Resume",
+					"heading": "Chris Pappas",
+					"photo": {
+						"$media": {
+							"url": "https://chrispappas.dev/img/chris-pappas-nobg_hu6f4c981a6555f5abadfd46692a68a203_164484_320x320_fit_box_3.png",
+							"alt": "Picture of Chris Pappas",
+							"filename": "chris-pappas.png"
+						}
+					},
+					"photo_caption": "This guy",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "ka0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ka1",
+									"text": "Full Stack Developer",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ka2",
+									"text": " who loves working with ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "ka3",
+									"text": "great people",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ka4",
+									"text": ", ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "ka5",
+									"text": "interesting tech",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ka6",
+									"text": " and ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "ka7",
+									"text": "solving valuable problems",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ka8",
+									"text": ", and using my wide range of skills and experience as a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "ka9",
+									"text": "“force multiplier”",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kaa",
+									"text": " to help my ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kab",
+									"text": "team succeed",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kac",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kad",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kaf",
+									"href": "mailto:you@example.com"
+								},
+								{
+									"_type": "link",
+									"_key": "kai",
+									"href": "https://linkedin.com/in/chris-pappas"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kae",
+									"text": "I would appreciate the opportunity to chat more with you, about how my knowledge and abilities line up with what you’re looking for. Please reach out at ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kag",
+									"text": "you@example.com",
+									"marks": [
+										"kaf"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kah",
+									"text": " or message me on ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kaj",
+									"text": "LinkedIn",
+									"marks": [
+										"kai"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kak",
+									"text": ".",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"jobs": [
+			{
+				"id": "job-agdealer-staff-engineer",
+				"slug": "agdealer-staff-engineer",
+				"status": "published",
+				"data": {
+					"title": "Staff Engineer/Lead Developer - AgDealer.com",
+					"company": "Glacier FarmMedia, Winnipeg (Remote)",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1",
+									"text": "Boomeranged back as Tech Lead of the AgDealer.com website and backend data platform",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k2",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k3",
+									"text": "Maintaining existing Laravel apps, Elasticsearch data store, ingestion tools, building new Vue and Nuxt based apps and features",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k4",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5",
+									"text": "Exploring new API development using Golang",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k6",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7",
+									"text": "Team mentor and product guidance based on my extensive experience with this platform",
+									"marks": []
+								}
+							]
+						}
+					],
+					"started_at": "2023-08-01T00:00:00.000Z",
+					"key_tech": "PHP, Laravel, Elasticsearch, VueJS, Nuxt"
+				}
+			},
+			{
+				"id": "job-shopify-senior-production-engineer",
+				"slug": "shopify-senior-production-engineer",
+				"status": "published",
+				"data": {
+					"title": "Senior Production Engineer - Observability",
+					"company": "Shopify, Remote",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k8",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9",
+									"text": "IC on the Observability UX team, building and supporting custom Grafana plugin and GraphQL API development",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ka",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kb",
+									"text": "Implementing an O11y solution using Grafana and Prometheus, integrating with all production systems across Shopify including Trace search, a Metrics explorer and Alerting system, dashboard annotations and a custom variable editor using metadata from BigQuery",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kc",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kd",
+									"text": "Maintained our customized Grafana fork, keeping it current with upstream releases of Grafana",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ke",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kf",
+									"text": "Extensive Grafana plugin development, with a Prometheus query builder, custom variable builder, and dashboard annotation editor, using Golang and React with Typescript",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kg",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kh",
+									"text": "Built a Kafka consumer using Golang and Sarama to ingest thousands of deploy events per day and provide them as dashboard annotations",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ki",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kj",
+									"text": "Contributed to a large GraphQL API backend driving the Metrics systems using Golang and MySQL/BigQuery",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kk",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kl",
+									"text": "CI using Buildkite and Docker including Unit and Acceptance Tests, Linting, and deployment to Kubernetes",
+									"marks": []
+								}
+							]
+						}
+					],
+					"started_at": "2021-11-01T00:00:00.000Z",
+					"ended_at": "2023-05-01T00:00:00.000Z",
+					"key_tech": "Golang, React, Typescript, GraphQL, MySQL, BigQuery, Grafana, Prometheus, Kafka, Kubernetes"
+				}
+			},
+			{
+				"id": "job-apollo-senior-software-engineer",
+				"slug": "apollo-senior-software-engineer",
+				"status": "published",
+				"data": {
+					"title": "Senior Software Engineer",
+					"company": "APOLLO Insurance, Remote",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "km",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kn",
+									"text": "AWS Lambda Serverless using NodeJS, AWS DynamoDB and React",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ko",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kp",
+									"text": "Insurance product development and implementation, working with the Underwriting and Product teams to implement policy generation",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kq",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kr",
+									"text": "Cross-functional team including Product Managers, Design, Development, Underwriting and Policy",
+									"marks": []
+								}
+							]
+						}
+					],
+					"started_at": "2021-07-01T00:00:00.000Z",
+					"ended_at": "2021-10-01T00:00:00.000Z",
+					"key_tech": "NodeJS, AWS Lambda, DynamoDB, React"
+				}
+			},
+			{
+				"id": "job-gfm-staff-software-engineer",
+				"slug": "gfm-staff-software-engineer",
+				"status": "published",
+				"data": {
+					"title": "Staff Software Engineer",
+					"company": "Glacier FarmMedia, Winnipeg, Canada",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "ks",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kt",
+									"text": "Tech Lead for the AgDealer.com online platform, a top Canadian agricultural equipment catalog",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ku",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kv",
+									"text": "Team Lead for in-house developers and external consultants, working with Sales and Lead Generation teams",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kw",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kx",
+									"text": "Continuous ingestion of new listings from partner dealers, indexing descriptions and metadata for full-text and faceted search, image resizing/watermarking and serving via CDN",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ky",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kz",
+									"text": "Built on Laravel with PHP, using Elasticsearch and MS SQL Server, REST API, Async Queue Workers, Lambda NodeJS image processing, and VueJS for the UI and Admin interfaces.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k10",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k11",
+									"text": "Server administration on AWS including RDS database management, Linux system admin, Nginx and Apache configuration. DevOps implementation using Gitlab CI with custom runners. Local development platform using Docker and Docker-compose.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"started_at": "2017-11-01T00:00:00.000Z",
+					"ended_at": "2021-07-01T00:00:00.000Z",
+					"key_tech": "PHP, Laravel, Elasticsearch, MS SQL Server, VueJS, AWS Lambda"
+				}
+			},
+			{
+				"id": "job-bold-senior-developer-team-lead",
+				"slug": "bold-senior-developer-team-lead",
+				"status": "published",
+				"data": {
+					"title": "Senior Developer Team Lead",
+					"company": "Bold Commerce, Winnipeg, Canada",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k12",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k13",
+									"text": "Team lead for E-commerce R&D Projects using Youtube video player with Mithril and Vuejs based overlay",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k14",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k15",
+									"text": "Laravel/PHP REST API development using MySQL",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k16",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k17",
+									"text": "Kubernetes and CI DevOps for production and staging deployments",
+									"marks": []
+								}
+							]
+						}
+					],
+					"started_at": "2016-05-01T00:00:00.000Z",
+					"ended_at": "2017-11-01T00:00:00.000Z"
+				}
+			},
+			{
+				"id": "job-ig-associate-manager",
+				"slug": "ig-associate-manager",
+				"status": "published",
+				"data": {
+					"title": "Associate Manager",
+					"company": "IG Wealth Management, Winnipeg, Canada",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k18",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k19",
+									"text": "Managed a team of front-end developers in the Marketing Department",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1a",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1b",
+									"text": "Content management for the main corporate website, investor relations site and large-scale employee intranet sites",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1c",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1d",
+									"text": "Custom application development using Angular and VueJS",
+									"marks": []
+								}
+							]
+						}
+					],
+					"started_at": "2014-11-01T00:00:00.000Z",
+					"ended_at": "2016-05-01T00:00:00.000Z"
+				}
+			},
+			{
+				"id": "job-tipping-canoe-front-end-developer",
+				"slug": "tipping-canoe-front-end-developer",
+				"status": "published",
+				"data": {
+					"title": "Front-End Web Developer",
+					"company": "Tipping Canoe, Winnipeg, Canada",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k1e",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1f",
+									"text": "Web developer at Tipping Canoe, specializing in front-end design and implementation across many web properties including HotUKDeals.com",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1g",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1h",
+									"text": "Developed and implemented a full SASS component library for the UI and UX of HotUKDeals, used by myself and the implementation team to rebuild and redesign the site",
+									"marks": []
+								}
+							]
+						}
+					],
+					"started_at": "2011-08-01T00:00:00.000Z",
+					"ended_at": "2014-10-01T00:00:00.000Z"
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* Dark mode follows the `data-theme` attribute set by the theme switch. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+	--cp-accent: #2079c7;
+	--cp-fg: #202020;
+	--cp-strong: #090909;
+	--cp-page: #ffffff;
+	--cp-header: #d9d9d9;
+	--cp-heading-med: #333333;
+	--cp-heading-light: #555555;
+}
+
+@media not print {
+	[data-theme="dark"] {
+		--cp-accent: #2dd709;
+		--cp-fg: #d9d9d9;
+		--cp-strong: #f0f0f0;
+		--cp-page: #090909;
+		--cp-header: #444444;
+		--cp-heading-med: #cccccc;
+		--cp-heading-light: #aaaaaa;
+	}
+}
+
+@media print {
+	:root {
+		--cp-accent: black;
+		--cp-fg: black;
+		--cp-heading-med: black;
+		--cp-heading-light: black;
+	}
+}
+
+@theme inline {
+	--font-sans: "Roboto", sans-serif;
+	--font-mono: "Roboto Mono", monospace;
+
+	--color-accent: var(--cp-accent);
+	--color-fg: var(--cp-fg);
+	--color-strong: var(--cp-strong);
+	--color-page: var(--cp-page);
+	--color-header: var(--cp-header);
+	--color-heading-med: var(--cp-heading-med);
+	--color-heading-light: var(--cp-heading-light);
+
+	--breakpoint-md: 900px;
+	--breakpoint-lg: 1200px;
+
+	/* Cursor blink; iteration count comes from the Typewriter component. */
+	--animate-blink: blink 1s step-end var(--blinks, infinite) forwards;
+
+	@keyframes blink {
+		50%,
+		to {
+			visibility: hidden;
+		}
+	}
+}
+
+@layer base {
+	html,
+	body {
+		@apply bg-page font-sans text-base leading-[1.33] text-fg print:text-[10pt];
+	}
+
+	a {
+		@apply text-fg underline print:no-underline;
+	}
+
+	strong {
+		@apply font-medium text-strong;
+	}
+}
+
+/*
+ * Typography for CMS-rendered content (Portable Text and widgets). Tailwind's
+ * preflight strips browser heading/list/paragraph defaults, so they're restored
+ * here to match the original design.
+ */
+@layer components {
+	.cp-prose {
+		& h1,
+		& h2 {
+			@apply font-mono font-bold text-accent before:tracking-[-0.25em] before:content-['//'] print:before:hidden;
+		}
+		& h1 {
+			@apply my-[0.67em] text-[1.8em] before:mr-[0.5em] md:text-[2.5em];
+		}
+		& h2 {
+			@apply mt-8 mb-[0.83em] text-[0.9em] uppercase before:mr-[0.8em] md:text-base;
+		}
+		& h3 {
+			@apply mt-[1.75em] mb-[1em] text-[1.17em] font-bold text-strong print:text-fg;
+		}
+		& h4 {
+			@apply my-[1.33em] font-bold text-heading-med;
+		}
+		& h5 {
+			@apply my-[1.67em] text-[0.83em] font-normal text-heading-light;
+		}
+		& h3 + h4,
+		& h4 + h5 {
+			@apply -mt-[1em] pt-0;
+		}
+		& p {
+			@apply my-[1em] print:text-justify;
+		}
+		& ul {
+			@apply my-[1em] list-disc pl-[1.25em];
+		}
+		& ol {
+			@apply my-[1em] list-decimal pl-[1.25em];
+		}
+		& li {
+			@apply mb-1;
+		}
+	}
+
+	@media print {
+		/* The "PDF Format Resume" link is pointless on paper. */
+		#contact-info li:last-child {
+			@apply hidden;
+		}
+
+		/* Shrink the oldest three jobs so the resume fits on fewer pages. */
+		.job:nth-last-of-type(-n + 3) {
+			@apply text-[0.8em] leading-[1.2];
+
+			& h3,
+			& h4 {
+				@apply my-2 mr-4 inline-block;
+			}
+		}
+	}
+}

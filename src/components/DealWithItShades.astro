@@ -1,0 +1,36 @@
+---
+/**
+ * Pixel-art "deal with it" sunglasses, drawn as crisp SVG rects so they scale
+ * without blurring. Edit the art below: `#` is black, `.` is matrix green.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"svg">;
+
+const art = [
+	"#################################",
+	"#         ########### ###########",
+	"           #..######   #..######",
+	"            #..#####    #..#####",
+	"             ######      ######",
+];
+
+// One rect per horizontal run of same-colored pixels.
+const runs = art.flatMap((row, y) =>
+	[...row.matchAll(/#+|\.+/g)].map((m) => ({
+		x: m.index,
+		y,
+		width: m[0].length,
+		fill: m[0][0] === "#" ? "#000" : "#2dd709",
+	})),
+);
+---
+
+<svg
+	viewBox={`0 0 ${art[0].length} ${art.length}`}
+	shape-rendering="crispEdges"
+	aria-hidden="true"
+	{...Astro.props}
+>
+	{runs.map((r) => <rect x={r.x} y={r.y} width={r.width} height="1" fill={r.fill} />)}
+</svg>
